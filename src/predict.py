@@ -28,6 +28,9 @@ def main():
     parser = argparse.ArgumentParser(description="Predict MBDP risk for new data.")
     parser.add_argument("--input", type=str, required=True, help="Path to input CSV file with features.")
     parser.add_argument("--output", type=str, default="predictions.csv", help="Path to output CSV file.")
+    parser.add_argument("--model", type=str, default="mbdp_model_full", 
+                        choices=["mbdp_model_full", "mbdp_model_nolabs", "mbdp_model_partial_nolabs"],
+                        help="Which model to use for prediction.")
     args = parser.parse_args()
 
     with open("config.yaml", "r") as f:

@@ -6,6 +6,7 @@ data:
 
 # Only features actually present in the real data.
 feature_columns:
+  # Original Base Features
   - ga
   - bw
   - sga
@@ -13,6 +14,22 @@ feature_columns:
   - last_alp
   - last_phosphate
   - cum_pn_days
+  # New Base Clinical Features
+  - last_calcium
+  - los_days
+  - cholestasis
+  - bpd
+  - nec
+  - sepsis
+  # Engineered Features
+  - alp_per_pn_day
+  - alp_to_phos_ratio
+  - high_risk_demo
+  - ca_phos_product
+  - comorbidity_count
+  - bw_ga_ratio
+  - pn_per_kg
+  - is_breastfed
 
 model:
   type: "logistic_regression"
